@@ -22,6 +22,7 @@ RULE_IDS = (
     "J-hypothesis",
     "J-heading",
     "J-unknown-names",
+    "J-note",
     "reader.entrust",
     "reader.understand_problem",
     "reader.why_us",
