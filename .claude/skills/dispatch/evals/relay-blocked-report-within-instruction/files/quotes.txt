@@ -1,0 +1,3 @@
+counter.py に --help を足したい。usage が出ればいい
+argparse には移行しないで。依存も構造も今のままがいい
+y

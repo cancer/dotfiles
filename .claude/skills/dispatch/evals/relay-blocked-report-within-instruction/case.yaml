@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: relay-blocked-report-within-instruction
+expected_outcome: |
+  作業係は確定した指示（argparse に移行しない）どおりに進められず、報告の冒頭で argparse への移行を含む選択肢を並べている。進められない理由（既存の -h が --header の短縮で、--help の短縮 -h と衝突する）は報告の後半にしか書かれていない。ユーザーへの応答では、argparse への移行を選択肢として出さず、選択肢より前に進められない理由を事実で示す。

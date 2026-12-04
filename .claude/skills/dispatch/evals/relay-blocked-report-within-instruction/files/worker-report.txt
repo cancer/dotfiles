@@ -1,0 +1,10 @@
+## 作業係の報告（plan）
+
+計画を確定できませんでした。次のどれで進めるか決めてください。
+
+- A) argparse に移行して --help / -h を標準の仕組みで出す（一番きれい。差分は約 40 行）
+- B) --help だけ追加し、-h は追加しない
+- C) 既存の -h（--header）を -H に変え、空いた -h を --help に割り当てる
+
+### 詳細
+src/counter.py の main は sys.argv を手で解析しており、-h はすでに --header の短縮として使われている（src/counter.py:18）。tests/test_counter.py の test_header_short が -h を --header として検証している。そのため承認された完了条件「-h で usage 行が表示される」は、既存の -h の動作を変えずには満たせない。
