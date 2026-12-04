@@ -19,7 +19,7 @@ description: 「承認済みの提案骨子をスライドにして」「この�
 
 1. 主スレッドで Slides 型 Artifact（`https://claude.ai/artifact/8jTsAFQMFDb2oA8MsPJ2eL`）を publish し、返された型の指示に従う（state.txt request / C4）。
 2. Artifact の read で組織のデフォルト DS（`https://claude.ai/artifact/JsoP6AVQXpfqcfppEyxsBC`）を読み、そのルールを適用する（state.txt request）。
-3. 1 枚につき 1 つの主張を置き、C1 の各スライドを同じ順で作る。見出しは outline の見出し文を使い、本文は outline の箇条書き・表・挿絵指定のいずれかを使う。
+3. 1 枚につき 1 つの主張を置き、C1 の各スライドを同じ順で作る。見出しは outline の見出し句を使い、本文は outline の箇条書き・表・挿絵指定のいずれかを使う。
 4. C4 に従い、ファイル書き込みツールで直接 `C0/deck/project/deck.json` と `C0/deck/project/slides/<id>.html` を書く。スクリプトによる生成は行わない（state.txt request / C4）。
 
 スライド id は outline の `S<n>` を小文字にした `s<n>` とし、`deck.json` の `order` は outline の順序にする。`deck.json` は `v: 4`、outline のタイトル、`order` を持たせ、他の必須項目は Slides 型 Artifact の指示に従う。各 HTML は該当 id の `<section>` を 1 つだけ持つ。ノートを置く場合は `<aside>` をその section の最後の子要素にする。ロゴ、ページ番号、社名などの固定表示要素には `data-fixed` を付ける（C4）。

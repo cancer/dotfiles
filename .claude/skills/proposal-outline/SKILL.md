@@ -55,7 +55,7 @@ description: 「提案の骨子だけ作って」「提案内容をまとめて�
 
 ### 5. 骨子を作る
 
-C1 の形式で C0 の `outline.md` を作る。見出しはスライドで伝える結論を言い切る文にする（F6）。スライドの並びは次の七つの役割を基本とし、役割の順序を保つ。
+C1 の形式で C0 の `outline.md` を作る。見出しは、スライドで伝える結論を言い切る句にする（F6）。句とは、1 語ではない語の集まりで、述語で終えない形を指す（例:「自社で更新できる仕組み」「安全性と使いやすさの両立」）。「基本構成」のような 1 語では何を伝えたいか分からない。「〜できるようにします」のような述語で終わる文章にもしない。スライドの並びは次の七つの役割を基本とし、役割の順序を保つ。
 
 1. `cover` — 表紙
 2. `understanding` — ご相談内容の理解
@@ -89,11 +89,11 @@ cost_requested: true|false
 ---
 # <提案タイトル>
 
-## S<n> [<role>] <結論を言い切る見出し文>
+## S<n> [<role>] <結論を言い切る見出し句>
 <本文: 「- 」で始まる 1〜3 行 | Markdown の表 1 つ | 「挿絵: <描く内容>」1 行 と任意で「- 」1〜3 行>
 ```
 
-`role` は `cover`, `understanding`, `hypothesis`, `approach`, `why_us`, `process`, `questions_next`, `cost` のいずれか。`cover` から `questions_next` までの七役はこの順で一回以上現れる。同じ役割は連続してよい。`cost` は費用を求められた場合だけ、`process` と `questions_next` の間に置く。スライドに載る文字列は見出し文と本文だけ。
+`role` は `cover`, `understanding`, `hypothesis`, `approach`, `why_us`, `process`, `questions_next`, `cost` のいずれか。`cover` から `questions_next` までの七役はこの順で一回以上現れる。同じ役割は連続してよい。`cost` は費用を求められた場合だけ、`process` と `questions_next` の間に置く。スライドに載る文字列は見出し句と本文だけ。
 
 `industry-notes.md` の見出しと四つの節は [`references/industry-research.md`](references/industry-research.md) の C2 形式に従う。
 
@@ -122,7 +122,7 @@ cost_requested: true|false
 | 依頼文を仲介者の言い換えとして読み、書かれていない依頼元の業務まで汲み取る。汲み取りの根拠を業界理解メモに残す。汲み取った業務を `understanding` に書き、後ろのスライドでその理解を深める。口頭で話す内容は outline に書かず esa の発表メモに書く | F14 |
 | スライドの見出しと本文に注記を書かない | F15 |
 | 課題仮説を断定しない | state.txt 手順 4「仮説は断定せず確かめたいことにする」 |
-| スライド見出しを結論文にし、七つの基本役割を指定順に並べる | state.txt 手順 5、C1、F6 |
+| スライド見出しを結論を言い切る句にし、七つの基本役割を指定順に並べる | state.txt 手順 5、C1、F6 |
 | 費用スライドは費用を求められたときだけ置く | state.txt 手順 5「費用は依頼で求められた場合のみ」、C1 |
 | 新しい提供内容・約束・費用や、ユーザーしか出せない事実が修正に必要なら質問して止まる | state.txt の修正モード、F1、F9、F10 |
 | Artifact 公開と URL の記録は作業の最後に行う | state.txt の T1 指示「主スレッドで outline.md を Artifact として公開し、URL を artifacts.json に記録する」 |
