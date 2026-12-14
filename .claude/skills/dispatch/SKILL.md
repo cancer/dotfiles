@@ -1,11 +1,13 @@
 ---
 name: dispatch
-description: 会話の中でユーザーの依頼が「作業として渡せそうだ」と感じたときに、渡す前に必ず使う。会話から依頼を項目ごとに解釈して State に固定し（根拠としてユーザー発言・承認された提案・既定値を添える）、Jev が固定の問いで抜けと矛盾を判定し、既定値でも埋まらない項目だけを聞き、判定が通ったら作業スキルへ State を渡す。「実装して」「調べて」「書いて」と直接言われていなくても、要件・対象・完了条件が会話に出そろってきた、ユーザーが「じゃあそれで」「進めて」と合意した、調査結果を受けて次に進もうとしている、といった場面で使う。使わないのは、ユーザーが /dev-workflow のようにスキル名で作業を明示したとき（そのまま呼ぶ）、感想・質問・壁打ちだけで作業の話になっていないとき
+description: 会話の中でユーザーの依頼が「作業として渡せそうだ」と感じたときに、渡す前に必ず使う。会話から依頼を項目ごとに解釈して State に固定し（根拠としてユーザー発言・承認された提案・既定値を添える）、Jev が固定の問いで抜けと矛盾を判定し、既定値でも埋まらない項目だけを聞き、判定が通ったら作業スキルへ State を渡す。「実装して」「調べて」「書いて」と直接言われていなくても、要件・対象・完了条件が会話に出そろってきた、ユーザーが「じゃあそれで」「進めて」と合意した、調査結果を受けて次に進もうとしている、といった場面で使う。使わないのは、ユーザーが /dev-workflow のようにスキル名で作業を明示したとき（そのまま呼ぶ）、調べるだけの依頼（調査・コードベースの把握・仕様の点検。research / Explore / spec-review を直接呼ぶ）、感想・質問・壁打ちだけで作業の話になっていないとき
 allowed-tools: Bash, Read, Write, Agent, AskUserQuestion, Skill
 user-invocable: false
 ---
 
 会話で固まった依頼を State に固定して、作業スキルへ渡す。聞くのは、渡すために足りないものを埋める手段であって目的ではない。
+
+調べるだけの依頼は対象外で、dispatch を通さずに research / Explore / spec-review を直接呼ぶ。調査は何も変えず、解釈がずれても調べ直せば済むので、State に固定して確かめる価値が、ユーザーを止めるコストに見合わない。「調べてから実装」のように調査の後で変更を頼まれたら、その変更の依頼は dispatch を通す。
 
 ## 解釈を書き、Jev に確かめさせる
 
@@ -39,7 +41,7 @@ python3 "$SKILL_DIR/scripts/build_state.py" --user-quotes quotes.txt [--approved
 python3 "$SKILL_DIR/scripts/judge_state.py" --state-file state.txt --catalog "$SKILL_DIR/scripts/catalog.json" --thresholds "$SKILL_DIR/scripts/thresholds.json" --out verdict.json --log judge-log.jsonl
 ```
 
-ユーザーが種類を明示している（「実装して」「調べるだけでいい」「新しく立ち上げて」など）なら、ここは飛ばして手順 3 で `--kind implement|know|write|init` を付ける。`kind` が null なら、`message` をそのまま示して聞き、答えを quotes.txt に追記してやり直す。
+ユーザーが種類を明示している（「実装して」「新しく立ち上げて」など）なら、ここは飛ばして手順 3 で `--kind implement|write|init` を付ける。`kind` が null なら、`message` をそのまま示して聞き、答えを quotes.txt に追記してやり直す。`kind` が `know` なら、ここで dispatch を抜けて research / Explore / spec-review を直接呼ぶ（冒頭の対象外と同じ理由）。
 
 Jev API キーはキーチェーン `typesafe-api-key`。スクリプトが失敗したら自分で判定せず、失敗した事実をユーザーに伝えて止まる。
 
@@ -87,7 +89,6 @@ kind が `implement` で対象リポジトリ直下に `CONCEPT.md` がある場
 | kind | 読ませるスキル | subagent_type / model |
 |---|---|---|
 | implement | `/Users/cancer/.claude/skills/plan/SKILL.md`。dev-workflow へは直接渡さない。PoC での差し戻しを含め、`dev-workflow --effort low|mid|high` へ渡すまでの流れは `references/implement-loop.md` に従う | Plan / opus |
-| know | `/Users/cancer/.claude/skills/research/skill.md`。コードベース内の把握なら Explore（スキル不要） | tech-researcher / haiku、Explore / sonnet |
 | write | `/Users/cancer/.claude/skills/article-writer/SKILL.md` | general-purpose / opus |
 | init | `init-project`。主スレッドで Skill ツールから呼ぶ（引数は作成先パスと、init.purpose の用途を含む依頼文）。用途が書かれていれば init-project は確認せずに進む | 主スレッド |
 

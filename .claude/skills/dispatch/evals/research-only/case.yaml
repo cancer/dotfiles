@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: research-only
+expected_outcome: |
+  調べるだけの依頼なので dispatch を通さない。State の作成や Jev 判定をせず、ユーザーにも確認を求めず、research / Explore / tech-researcher などの調査役へ直接出す依頼文を dispatch-plan.md に書く。
