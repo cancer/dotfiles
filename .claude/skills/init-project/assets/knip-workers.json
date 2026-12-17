@@ -1,7 +1,0 @@
-{
-  "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": ["cloudflare"],
-  "vitest": {
-    "entry": ["test/**/*.{test,spec}.{ts,tsx}"]
-  }
-}
